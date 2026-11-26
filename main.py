@@ -12,7 +12,7 @@ def get_db_connection():
     connection = mysql.connector.connect(
         host="localhost",
         user="schoolapi",
-        password="School@12345",
+        password="School@12345", #for sample only
         database="school"
     )
 
