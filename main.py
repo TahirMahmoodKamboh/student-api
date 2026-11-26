@@ -68,3 +68,29 @@ def create_student(student: Student):
         "message": "Student added successfully",
         "student_id": student_id
     }
+
+
+
+# Get all students API
+@app.get("/students")
+def get_students():
+
+    # Connect to MySQL
+    conn = get_db_connection()
+
+    # Create cursor
+    cursor = conn.cursor(dictionary=True)
+
+    # Execute SQL query
+    cursor.execute("SELECT * FROM students")
+
+    # Fetch all records
+    students = cursor.fetchall()
+
+    # Close connection
+    cursor.close()
+    conn.close()
+
+    return {
+        "students": students
+    }
